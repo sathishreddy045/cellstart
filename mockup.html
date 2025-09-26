@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellStart - ChronoNAD+ | Cellular Energy Revolution</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #0057a6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #002f5c;
+            transition: all 0.3s ease;
+            height: 60px;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 47, 92, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 47, 92, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-logo {
+            width: 120px;
+            height: 40px;
+
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #a8d8ff;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #a8d8ff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icon:hover {
+            color: #a8d8ff;
+            transform: scale(1.1);
+        }
+
+        .cart-counter {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b35;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #002f5c;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mobile-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, hsl(220, 100%, 20%) 0%, hsl(200, 100%, 25%) 50%, hsl(190, 100%, 50%) 100%);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Background Elements */
+.bg-elements {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.bg-element {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+}
+
+.bg-element-1 {
+    top: 5rem;
+    left: 5rem;
+    width: 8rem;
+    height: 8rem;
+    background: hsla(190, 100%, 50%, 0.2);
+    filter: blur(60px);
+}
+
+.bg-element-2 {
+    bottom: 10rem;
+    right: 5rem;
+    width: 12rem;
+    height: 12rem;
+    background: hsla(0, 0%, 100%, 0.1);
+    filter: blur(80px);
+}
+
+.bg-element-3 {
+    top: 50%;
+    left: 25%;
+    width: 6rem;
+    height: 6rem;
+    background: hsla(200, 100%, 25%, 0.3);
+    filter: blur(40px);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-text {
+    color: white;
+    space-y: 1.5rem;
+}
+
+.hero-text h1 {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 600;
+    font-size: clamp(3rem, 5vw, 4rem);
+    line-height: 1.1;
+    color: hsl(0, 0%, 100%);
+    margin-bottom: 0.3rem;
+}
+
+.hero-text h2 {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.875rem, 3vw, 2rem);
+    color: hsl(200, 50%, 80%);
+    
+}
+
+.hero-text h3 {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.125rem, 2vw, 1.15rem);
+    line-height: 1.7;
+    color: hsla(0, 0%, 100%, 0.9);
+    max-width: 32rem;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    border-radius: 9999px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 60px hsla(220, 100%, 20%, 0.3);
+}
+
+/* Hero Visual */
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-container {
+    position: relative;
+}
+
+.product-shadow {
+    display: none;
+}
+
+.product-image {
+    position: relative;
+    z-index: 10;
+    max-width: 28rem;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 30px 80px hsla(190, 100%, 50%, 0.2));
+    transform: scale(1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-image:hover {
+    transform: scale(1.05);
+}
+
+.floating-element {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: pulse 2s infinite;
+}
+
+.floating-1 {
+    top: -1rem;
+    right: -1rem;
+    width: 4rem;
+    height: 4rem;
+    background: hsla(190, 100%, 50%, 0.2);
+}
+
+.floating-2 {
+    bottom: -1.5rem;
+    left: -1.5rem;
+    width: 5rem;
+    height: 5rem;
+    background: hsla(0, 0%, 100%, 0.1);
+    animation-delay: 1s;
+}
+
+/* Bottom Fade */
+.bottom-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8rem;
+    background: linear-gradient(to top, hsla(220, 100%, 20%, 0.5) 0%, transparent 100%);
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.4;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+    
+    .product-image {
+        max-width: 20rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .hero-content {
+        gap: 2rem;
+    }
+    
+    .cta-button {
+        padding: 1.25rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .bg-element-1,
+    .bg-element-2,
+    .bg-element-3 {
+        display: none;
+    }
+}
+
+        /* Products Section */
+.products-section {
+    padding: 100px 0;
+    background: #fafbfc;
+}
+
+.products-headline {
+    font-family: 'Cabin', sans-serif;
+    font-weight: bold;
+    font-size: 2.5rem;
+    color: #002f5c;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.product-container {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    padding: 40px;
+    background: white;
+}
+
+.product-image-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.product-image-placeholder {
+    width: 300px;
+    height: 350px;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    overflow: hidden; 
+}
+.product-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+
+.product-info-side {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.product-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.product-title {
+    font-family: 'Cabin', sans-serif;
+    font-weight: bold;
+    font-size: 2rem;
+    color: #002f5c;
+    margin: 0;
+}
+
+.sale-badge {
+    background: #4f46e5;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-description {
+    margin-bottom: 25px;
+}
+
+.product-description h4 {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #002f5c;
+    margin-bottom: 10px;
+}
+
+.product-description p {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #0057a6;
+    line-height: 1.6;
+}
+
+.pricing-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.original-price {
+    font-size: 1.1rem;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.current-price {
+    font-family: 'Cabin', sans-serif;
+    font-weight: bold;
+    font-size: 1.8rem;
+    color: #002f5c;
+}
+
+.quantity-section {
+    margin-bottom: 25px;
+}
+
+.quantity-section label {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-weight: 600;
+    color: #0057a6;
+    margin-right: 10px;
+}
+
+.quantity-select {
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: #002f5c;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    background: white;
+    color: #002f5c;
+    padding: 15px 30px;
+    border: 1px solid #002f5c;
+    border-radius: 25px;
+    font-family: 'Cabin', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background: #002f5c;
+    color: white;
+}
+
+.success-message {
+    background: #10b981;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+        /* Science Section */
+        .science-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+        }
+
+        .science-section .section-title {
+            font-family: 'Cabin', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #002f5c;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #0057a6, #ff6b35);
+            border-radius: 2px;
+        }
+
+        .nad-chart {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 87, 166, 0.1);
+            margin: 60px 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .chart-title {
+            font-family: 'Cabin', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: #002f5c;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .chart-container {
+            height: 300px;
+            display: flex;
+            align-items: end;
+            justify-content: center;
+            gap: 60px;
+            margin: 40px 0;
+        }
+
+        .chart-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar {
+            width: 80px;
+            border-radius: 10px 10px 0 0;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+        }
+
+        .bar-nad-alone {
+            background: linear-gradient(180deg, #a8d8ff, #0057a6);
+            height: 0;
+        }
+
+        .bar-nad-alone.animate {
+            animation: growBar1 2s ease-out forwards;
+        }
+
+        .bar-nad-resveratrol {
+            background: linear-gradient(180deg, #4a9eff, #002f5c);
+            height: 0;
+        }
+
+        .bar-nad-resveratrol.animate {
+            animation: growBar2 2s ease-out 0.5s forwards;
+        }
+
+        @keyframes growBar1 {
+            from { height: 0; }
+            to { height: 120px; }
+        }
+
+        @keyframes growBar2 {
+            from { height: 0; }
+            to { height: 180px; }
+        }
+
+        .bar-label {
+            font-weight: 600;
+            color: #002f5c;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Flow Chart Section */
+        .flow-section {
+            padding: 100px 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 87, 166, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 47, 92, 0.9) 0%, transparent 50%),
+                linear-gradient(135deg, #001a33 0%, #003d7a 50%, #0057a6 100%);
+            color: white;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(168, 216, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.7; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .flow-section .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #ffffff 0%, #a8d8ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #a8d8ff, transparent);
+            border-radius: 2px;
+        }
+
+        .flow-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Connection line background */
+        .flow-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                rgba(168, 216, 255, 0.3) 20%, 
+                rgba(168, 216, 255, 0.5) 50%, 
+                rgba(168, 216, 255, 0.3) 80%, 
+                transparent 100%);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .flow-step {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 3;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateX(-100px) rotateY(-15deg);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .flow-step:nth-child(even) {
+            transform: translateX(100px) rotateY(15deg);
+        }
+
+        .flow-step.animate {
+            opacity: 1;
+            transform: translateX(0) rotateY(0deg);
+        }
+
+        .flow-step::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, 
+                rgba(168, 216, 255, 0.3) 0%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                rgba(168, 216, 255, 0.3) 100%);
+            border-radius: 22px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .flow-step:hover::before {
+            opacity: 1;
+        }
+
+        .flow-step:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 87, 166, 0.3);
+        }
+
+        /* Step numbers */
+        .flow-step::after {
+            content: attr(data-step);
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #a8d8ff 0%, #ffffff 100%);
+            color: #001a33;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(168, 216, 255, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 15px rgba(168, 216, 255, 0.4); }
+            50% { transform: scale(1.1); box-shadow: 0 6px 25px rgba(168, 216, 255, 0.6); }
+        }
+
+        /* Enhanced arrows */
+        .flow-arrow {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .flow-arrow.animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .flow-arrow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 16px solid #a8d8ff;
+            filter: drop-shadow(0 4px 8px rgba(168, 216, 255, 0.3));
+        }
+
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(168, 216, 255, 0.2);
+            border-radius: 50%;
+            animation: ripple 2s ease-in-out infinite;
+        }
+
+        @keyframes ripple {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+
+        /* Progress indicator */
+        .progress-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .progress-circle {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 64px;
+            height: 64px;
+        }
+
+        .progress-circle circle {
+            width: 64px;
+            height: 64px;
+            fill: none;
+            stroke: #a8d8ff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 188.4;
+            stroke-dashoffset: 188.4;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.8s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+            
+            .flow-step {
+                padding: 25px 30px;
+                font-size: 1rem;
+            }
+            
+            .flow-step,
+            .flow-step:nth-child(even) {
+                transform: translateY(50px);
+            }
+            
+            .flow-step.animate {
+                transform: translateY(0);
+            }
+            
+            .progress-indicator {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+       /* Benefits Section */
+.benefits-section {
+    padding: 80px 0;
+    background: white;
+}
+
+.benefits-section .section-title {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    text-align: center;
+    color: #002f5c;
+    margin-bottom: 0;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 48px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.benefit-card {
+    background: #f8f9fa;
+    padding: 32px 24px;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.2s ease;
+    border: 1px solid #e9ecef;
+}
+
+.benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    background: #f1f3f4;
+}
+
+.benefit-icon {
+    width: 64px;
+    height: 64px;
+    background: #2563eb;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.benefit-title {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.benefit-description {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #6b7280;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .benefits-section {
+        padding: 60px 0;
+    }
+    
+    .benefits-grid {
+        gap: 24px;
+        margin-top: 40px;
+    }
+    
+    .benefit-card {
+        padding: 28px 20px;
+    }
+}
+
+        /* Testimonials Section */
+.testimonials-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.testimonials-section .section-title {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #002f5c;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.testimonials-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.testimonial-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 47, 92, 0.08);
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 47, 92, 0.12);
+}
+
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.customer-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.customer-info h4 {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 600;
+    color: #002f5c;
+    margin: 0 0 5px 0;
+}
+
+.stars {
+    color: #fbbf24;
+    font-size: 1rem;
+}
+
+.testimonial-text {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #475569;
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.testimonial-footer {
+    border-top: 1px solid rgba(0, 47, 92, 0.1);
+    padding-top: 15px;
+}
+
+.verified-badge {
+    font-size: 0.85rem;
+    color: #10b981;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-container {
+        flex-direction: column;
+        gap: 30px;
+        padding: 30px 20px;
+    }
+    
+    .product-info-side {
+        padding-left: 0;
+    }
+    
+    .product-image-placeholder {
+        width: 250px;
+        height: 300px;
+    }
+}
+
+        /* Footer */
+        .footer {
+            background: #002f5c;
+            color: white;
+            padding: 60px 0 30px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            width: 150px;
+            height: 50px;
+        }
+
+        .footer-description {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .contact-form h3 {
+            font-family: 'Cabin', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #4a9eff;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+.send-btn {
+    background: transparent;
+    color: white;
+    padding: 12px 30px;
+    border: 1px solid white;
+    border-radius: 25px;
+    font-family: 'Cabin', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .mobile-menu.active {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .product-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .chart-container {
+                flex-direction: column;
+                height: auto;
+                gap: 30px;
+            }
+
+            .chart-bar {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .bar {
+                width: 200px;
+                height: 40px !important;
+                border-radius: 0 10px 10px 0;
+            }
+
+            @keyframes growBar1 {
+                from { width: 0; }
+                to { width: 120px; }
+            }
+
+            @keyframes growBar2 {
+                from { width: 0; }
+                to { width: 180px; }
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <img src="./assets/navbarlogo.png" alt="Logo" class="nav-logo">
+            
+            <div class="nav-links">
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#science">Science</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <!-- User Icon SVG -->
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    
+                    <!-- Cart Icon SVG -->
+                    <div style="position: relative;">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="m1 1 4 4 4 15h12"/>
+                        </svg>
+                        <div class="cart-counter" id="cartCounter" style="display: none;">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#science">Science</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#testimonials">Reviews</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Background Elements -->
+        <div class="bg-elements">
+            <div class="bg-element bg-element-1"></div>
+            <div class="bg-element bg-element-2"></div>
+            <div class="bg-element bg-element-3"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Unlock Your Potential</h1>
+                    <h2>The 1.7x Advantage</h2>
+                    <h3>Research shows that combining NAD+ with Resveratrol can boost NAD+ levels in our body up to 1.7x higher than using NAD+ alone. Restore your cellular energy and vitality with ChronoNAD+.</h3>
+                    <a href="#products" class="cta-button">Discover The Formula</a>
+                </div>
+                <div class="hero-visual">
+                    <div class="product-container">
+                        <div class="product-shadow"></div>
+                        <img src="./assets/heropro.png" alt="Product" class="product-image">
+                        <div class="floating-element floating-1"></div>
+                        <div class="floating-element floating-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Gradient Fade -->
+        <div class="bottom-fade"></div>
+    </section>
+
+    <!-- Product Section -->
+    <!-- Product Information Section -->
+<section id="products" class="products-section">
+    <div class="container">
+        <h2 class="products-headline">Our Products</h2>
+        
+        <div class="product-container">
+            <!-- Product Image Placeholder -->
+            <div class="product-image-side">
+                <div class="product-image-placeholder">
+                    <img src="./assets/product.png" alt="Product" class="product-img">
+                </div>
+            </div>
+
+            <!-- Product Information -->
+            <div class="product-info-side">
+                <div class="product-header">
+                    <h3 class="product-title">ChronoNAD+</h3>
+                    <div class="sale-badge">Sale</div>
+                </div>
+
+                <div class="product-description">
+                    <h4>Product Description:</h4>
+                    <p>ChronoNAD+ is a dietary supplement taken once a day. As we age, our NAD+ levels decline, impacting our cellular health and energy. Our supplement is designed to restore these levels, helping you feel more vibrant and energized.</p>
+                </div>
+
+                <div class="pricing-section">
+                    <span class="original-price">$79.99</span>
+                    <span class="current-price">$59.99</span>
+                </div>
+
+                <div class="quantity-section">
+                    <label for="quantity">Quantity:</label>
+                    <select id="quantity" class="quantity-select">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22,4 12,14.01 9,11.01"/>
+                    </svg>
+                    Added to cart successfully!
+                </div>
+
+                <button class="add-to-cart-btn" onclick="addToCart()">Add to cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Science Section -->
+    <section class="science-section" id="science">
+        <div class="container">
+            <h2 class="section-title fade-in">The Science of Cellular Energy</h2>
+            
+            <div class="nad-chart fade-in">
+                <h3 class="chart-title">Increase in NAD+ in Key Tissues</h3>
+                <div class="chart-container">
+                    <div class="chart-bar">
+                        <div class="bar bar-nad-alone"></div>
+                        <div class="bar-label">NAD+ Alone</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar bar-nad-resveratrol"></div>
+                        <div class="bar-label">NAD+ with<br>Resveratrol</div>
+                    </div>
+                </div>
+                <p style="text-align: center; color: #0057a6; font-style: italic;">
+                    Source: Jiang et al., Pharmacology Research & Perspectives, 2022
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flow Chart Section -->
+    <section class="flow-section">
+        <div class="bg-particles" id="particles"></div>
+        
+        <div class="progress-indicator">
+            <svg class="progress-circle">
+                <circle cx="32" cy="32" r="30"></circle>
+            </svg>
+            <span id="progress-text">0</span>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">How They Work Together</h2>
+            <div class="flow-chart">
+                <div class="flow-line"></div>
+                
+                <div class="flow-step" data-step="1">
+                    <strong>Resveratrol</strong><br>
+                    <span style="opacity: 0.8; font-size: 0.9rem;">The Activator</span>
+                </div>
+                
+                <div class="flow-arrow" data-step="1"></div>
+                
+                <div class="flow-step" data-step="2">
+                    <strong>Activates "Longevity" Genes</strong><br>
+                    <span style="opacity: 0.8; font-size: 0.9rem;">Sirtuins Pathway</span>
+                </div>
+                
+                <div class="flow-arrow" data-step="2"></div>
+                
+                <div class="flow-step" data-step="3">
+                    <strong>Boosts NAD+'s Function</strong><br>
+                    <span style="opacity: 0.8; font-size: 0.9rem;">Cellular Energy</span>
+                </div>
+                
+                <div class="flow-arrow" data-step="3"></div>
+                
+                <div class="flow-step" data-step="4">
+                    <strong>Enhanced Cellular Health & Defense</strong><br>
+                    <span style="opacity: 0.8; font-size: 0.9rem;">Optimal Wellness</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Benefits Section -->
+<section class="benefits-section" id="benefits">
+    <div class="container">
+        <h2 class="section-title">Why Is NAD+ Your Cellular Fuel?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3 class="benefit-title">Energy Production</h3>
+                <p class="benefit-description">
+                    NAD+ is a key driver of metabolism, helping turn food into usable energy for every cell.
+                </p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🧬</div>
+                <h3 class="benefit-title">DNA Repair</h3>
+                <p class="benefit-description">
+                    It helps power your body's natural processes to fix damaged DNA and keep your cells healthy.
+                </p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🛡️</div>
+                <h3 class="benefit-title">Cellular Defense</h3>
+                <p class="benefit-description">
+                    NAD+ activates important "longevity genes" that help your body fight off stress and maintain overall cellular wellness.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Testimonials Section -->
+<section class="testimonials-section" id="testimonials">
+    <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="customer-avatar">
+                        <span>S</span>
+                    </div>
+                    <div class="customer-info">
+                        <h4>Sarah Johnson</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"I've been taking ChronoNAD+ for 3 months now and I feel more energetic than I have in years. The combination really makes a difference!"</p>
+                <div class="testimonial-footer">
+                    <span class="verified-badge">✓ Verified Purchase</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="customer-avatar">
+                        <span>M</span>
+                    </div>
+                    <div class="customer-info">
+                        <h4>Dr. Michael Chen</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"As a healthcare professional, I'm impressed by the research behind this formula. The science is solid and the results speak for themselves."</p>
+                <div class="testimonial-footer">
+                    <span class="verified-badge">✓ Healthcare Professional</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="customer-avatar">
+                        <span>E</span>
+                    </div>
+                    <div class="customer-info">
+                        <h4>Emily Rodriguez</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"I was skeptical at first, but after 6 weeks I noticed improved focus and better sleep quality. Will definitely continue using this."</p>
+                <div class="testimonial-footer">
+                    <span class="verified-badge">✓ Verified Purchase</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <img src="./assets/navbarlogo.png" alt="Logo" class="footer-logo">
+                    <p class="footer-description">
+                        CellStart is dedicated to advancing cellular health through scientifically-backed nutritional supplements. Our mission is to help you unlock your body's natural potential for vitality and longevity.
+                    </p>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Get in Touch</h3>
+                    <form onsubmit="sendMessage(event)">
+                        <textarea 
+                            id="message" 
+                            placeholder="Share your questions, feedback, or just say hello..."
+                            required
+                        ></textarea>
+                        <button type="submit" class="send-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 CellStart. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Add to cart functionality
+        function addToCart() {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            cartCount += quantity;
+            
+            // Update cart counter
+            const cartCounter = document.getElementById('cartCounter');
+            cartCounter.textContent = cartCount;
+            cartCounter.style.display = 'flex';
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'flex';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // Contact form submission
+        function sendMessage(event) {
+            event.preventDefault();
+            const message = document.getElementById('message').value;
+            
+            // Here you would typically send the message to your server
+            alert('Thank you for your message! We\'ll get back to you soon.');
+            document.getElementById('message').value = '';
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobileMenu');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Special handling for different elements
+                    if (entry.target.classList.contains('benefit-card')) {
+                        entry.target.classList.add('animate');
+                    }
+                    
+                    if (entry.target.classList.contains('testimonial-card')) {
+                        entry.target.classList.add('animate');
+                    }
+                    
+                    // Animate chart bars
+                    if (entry.target.classList.contains('nad-chart')) {
+                        setTimeout(() => {
+                            document.querySelector('.bar-nad-alone').classList.add('animate');
+                            setTimeout(() => {
+                                document.querySelector('.bar-nad-resveratrol').classList.add('animate');
+                            }, 500);
+                        }, 200);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Flow chart animation
+        const flowObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateFlowChart();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        flowObserver.observe(document.querySelector('.flow-section'));
+
+        function animateFlowChart() {
+            const steps = document.querySelectorAll('.flow-step');
+            const arrows = document.querySelectorAll('.flow-arrow');
+            
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    step.classList.add('animate');
+                    if (arrows[index]) {
+                        setTimeout(() => {
+                            arrows[index].classList.add('animate');
+                        }, 300);
+                    }
+                }, index * 500);
+            });
+        }
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add any additional initialization here
+        });
+    </script>
+</body>
+</html>
